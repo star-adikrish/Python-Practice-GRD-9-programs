@@ -7,13 +7,20 @@ horror_books.append(("The Shining",150))
 horror_books.append(("It",200))
 fantasy_books.append(("Harry Potter",300))
 fantasy_books.append(("The Hobbit",250))
-
+horror_books.append(("The Exorcist",180))
+horror_books.append(("The Silence of the Lambs",220))
+fantasy_books.append(("The Lord of the Rings",400))
+fantasy_books.append(("Eragon",350))
+fantasy_books.append(("The eye of the world",300))
+fantasy_books.append(("The life of pi",250))
+horror_books.append(("The Haunting of Hill House",200))
+horror_books.append(("The Amityville Horror",180))
 
 while True:
                 print("Enter 1 to view horror books")
                 print("Enter 2 to view fantasy books")
                 print("Enter 3 to add a book")
-                print("Enter 4 to create new type of book")
+                print("Enter 4 to create new type of book list")
                 print("Enter 5 to borrow a book")
                 print("Enter 6 to return a book")
                 print("Enter 8 to view borrowed books")
@@ -32,7 +39,7 @@ while True:
                         returned_book=borrowed_books.pop(book_index-1)
                         print("You have returned the book:",returned_book)
                 elif user_menu_driven==5:
-                    book_type=input("Enter the type of the book you want to borrow")
+                    book_type=input("Enter the type of the book you want to borrow type new if you want to add in the new list if created")
                     if book_type.lower()=="horror":
                         for i in range(len(horror_books)):
                             print("Horror books",i+1,":",horror_books[i])
@@ -46,8 +53,10 @@ while True:
                         borrowed_books.append(fantasy_books[book_index-1])
                         print("You have borrowed the book:",fantasy_books[book_index-1])
                     elif book_type.lower()=="new":
+                        for i in range(len(new_book_list)):
+                            print("New books",i+1,":",new_book_list[i])
                         new_book_index=int(input("Enter the index of the book you want to borrow"))
-                        borrowed_books.append(new_book_index)
+                        borrowed_books.append(new_book_list[new_book_index-1])
                         print("You have borrowed the book:",borrowed_books)
                     else:
                         print("Invalid book type")
@@ -103,3 +112,4 @@ while True:
                     break
         
 #new list funtion 
+#if while using list of new books you can add a new book to the list and it will be added to the list of new books and you can borrow it from the list of new books.
